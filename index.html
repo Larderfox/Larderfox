@@ -3,36 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>[APP-NAME] – Weniger Lebensmittel wegwerfen, mehr sparen</title>
-  <meta name="description" content="[APP-NAME] hilft Haushalten, Vorräte im Blick zu behalten, Kassenbons zu scannen und Lebensmittel vor dem Ablauf zu retten." />
+  <title>Larderfox – Dein Vorrat. Vom Fuchs bewacht.</title>
+  <meta name="description" content="Larderfox hilft deinem Haushalt, Vorräte im Blick zu behalten, Einkäufe per Kassenbon- & Barcode-Scan zu erfassen und Lebensmittel vor dem Ablauf zu retten." />
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #F8F9FA;
-      --card: #FFFFFF;
-      --border: #ECEEF2;
-      --text: #111827;
-      --text-secondary: #6B7280;
-      --primary: #16A34A;
+      /* Exakte App-Farben (Light Mode) */
+      --bg: #F4F6F8;
+      --bg-elevated: #FFFFFF;
+      --bg-subtle: #EDF1F5;
+      --border: #E5E9EE;
+      --text: #11161C;
+      --text-secondary: #5C6875;
+      --primary: #24313D;
       --primary-text: #FFFFFF;
-      --badge-bg: #DCFCE7;
-      --badge-text: #15803D;
+      --accent-pill-bg: #E3EAF0;
+      --accent-pill-text: #24313D;
+      --status-bg: #F6EFE6;
+      --status-text: #8A653A;
+      --phone-bezel: #1A2129;
+      --shadow-sm: 0 2px 12px rgba(17, 22, 28, 0.04);
+      --shadow-lg: 0 24px 60px rgba(17, 22, 28, 0.14);
     }
 
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #0B0F14;
-        --card: #141A21;
-        --border: #222B35;
-        --text: #F3F4F6;
-        --text-secondary: #9CA3AF;
-        --primary: #22C55E;
-        --primary-text: #052E16;
-        --badge-bg: rgba(34, 197, 94, 0.15);
-        --badge-text: #4ADE80;
-      }
+    html[data-theme="dark"] {
+      /* Exakte App-Farben (Dark Mode) */
+      --bg: #0D1115;
+      --bg-elevated: #141A21;
+      --bg-subtle: #1B222B;
+      --border: #212933;
+      --text: #F2F4F7;
+      --text-secondary: #8E99A6;
+      --primary: #CBD5E1;
+      --primary-text: #0D1115;
+      --accent-pill-bg: #1E2732;
+      --accent-pill-text: #CBD5E1;
+      --status-bg: #2A241E;
+      --status-text: #D6B48C;
+      --phone-bezel: #1F2730;
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.6);
     }
 
     * {
@@ -49,274 +62,783 @@
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
-      padding: 24px 16px 64px;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     .container {
-      max-width: 760px;
+      max-width: 1100px;
       margin: 0 auto;
+      padding: 0 20px;
     }
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 36px;
-      padding-bottom: 16px;
+    /* NAVIGATION */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
       border-bottom: 1px solid var(--border);
     }
 
-    .brand {
-      font-weight: 700;
-      font-size: 1.2rem;
-      letter-spacing: -0.02em;
-    }
-
-    nav {
+    .nav-inner {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
       gap: 16px;
-      flex-wrap: wrap;
-      font-size: 0.9rem;
     }
 
-    nav a {
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.025em;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
       color: var(--text-secondary);
       text-decoration: none;
-      font-weight: 500;
-    }
-
-    nav a:hover {
-      color: var(--primary);
-    }
-
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 32px 24px;
-      margin-bottom: 24px;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      font-size: 0.8rem;
+      font-size: 0.92rem;
       font-weight: 600;
-      padding: 4px 12px;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .theme-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
       border-radius: 999px;
-      margin-bottom: 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    /* SCREENSHOT SWITCHING */
+    .img-dark { display: none; }
+    .img-light { display: block; }
+    html[data-theme="dark"] .img-dark { display: block; }
+    html[data-theme="dark"] .img-light { display: none; }
+
+    /* HERO */
+    .hero {
+      padding: 64px 0 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-pill-bg);
+      color: var(--accent-pill-text);
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      border: 1px solid var(--border);
+    }
+
+    .pill-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
     }
 
     h1 {
-      font-size: 1.9rem;
-      line-height: 1.25;
+      font-size: clamp(2.25rem, 4.4vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    h1 span {
+      color: var(--text-secondary);
+    }
+
+    .hero-sub {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 530px;
+      margin-bottom: 28px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--primary);
+      color: var(--primary-text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 14px 24px;
+      border-radius: 14px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.96rem;
+      padding: 14px 24px;
+      border-radius: 14px;
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-subtle);
+      transform: translateY(-1px);
+    }
+
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .trust-check {
+      color: var(--text);
+      font-weight: 800;
+    }
+
+    /* IPHONE MOCKUP */
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .iphone-frame {
+      width: 286px;
+      background: var(--phone-bezel);
+      padding: 11px;
+      border-radius: 44px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    .iphone-screen {
+      border-radius: 34px;
+      overflow: hidden;
+      background: #0D1115;
+    }
+
+    .iphone-screen img {
+      width: 100%;
+      height: auto;
+      vertical-align: middle;
+    }
+
+    /* FEATURES SHOWCASE */
+    .section {
+      padding: 64px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 48px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
       letter-spacing: -0.025em;
       margin-bottom: 12px;
     }
 
-    h2 {
-      font-size: 1.3rem;
-      letter-spacing: -0.015em;
-      margin-bottom: 12px;
-    }
-
-    h3 {
-      font-size: 1.02rem;
-      margin: 18px 0 6px;
-    }
-
-    p {
+    .section-header p {
       color: var(--text-secondary);
-      margin-bottom: 12px;
-      font-size: 0.96rem;
+      font-size: 1.03rem;
     }
 
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px;
-      margin-bottom: 20px;
-    }
-
-    ul, ol {
-      color: var(--text-secondary);
-      padding-left: 20px;
-      margin-bottom: 12px;
-      font-size: 0.96rem;
-    }
-
-    li {
-      margin-bottom: 6px;
-    }
-
-    .btn-row {
+    .showcase-list {
       display: flex;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 20px;
+      flex-direction: column;
+      gap: 28px;
     }
 
-    .btn {
-      display: inline-block;
-      background: var(--primary);
-      color: var(--primary-text);
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 12px 20px;
-      border-radius: 12px;
-      text-decoration: none;
-    }
-
-    .btn-secondary {
-      display: inline-block;
-      background: transparent;
-      color: var(--text);
+    .showcase-card {
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 12px 20px;
-      border-radius: 12px;
-      text-decoration: none;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      align-items: center;
+      gap: 40px;
     }
 
-    .highlight-box {
-      border-left: 3px solid var(--primary);
-      padding-left: 14px;
-      margin: 14px 0;
+    .showcase-card.reverse {
+      grid-template-columns: 270px 1fr;
     }
 
-    footer {
-      text-align: center;
+    .showcase-card.reverse .showcase-text {
+      order: 2;
+    }
+
+    .showcase-card.reverse .phone-wrap {
+      order: 1;
+    }
+
+    .feature-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-pill-text);
+      background: var(--accent-pill-bg);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .showcase-text h3 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .showcase-text p {
       color: var(--text-secondary);
-      font-size: 0.85rem;
-      margin-top: 36px;
+      font-size: 1rem;
+      margin-bottom: 18px;
+    }
+
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .bullet-icon {
+      color: var(--text);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .iphone-frame.compact {
+      width: 248px;
+      padding: 9px;
+      border-radius: 38px;
+    }
+
+    .iphone-frame.compact .iphone-screen {
+      border-radius: 30px;
+    }
+
+    /* LEGAL & STORE COMPLIANCE */
+    .legal-section {
+      padding: 40px 0 80px;
+    }
+
+    .legal-stack {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .legal-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .legal-card h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .legal-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 20px 0 8px;
+    }
+
+    .legal-card p, .legal-card li {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    .legal-card ol, .legal-card ul {
+      padding-left: 20px;
+      margin-bottom: 14px;
+    }
+
+    .callout {
+      background: var(--status-bg);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+
+    .callout p {
+      margin-bottom: 0;
+      color: var(--status-text);
     }
 
     a.inline {
-      color: var(--primary);
+      color: var(--text);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    a.inline:hover {
+      opacity: 0.8;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
       text-decoration: none;
       font-weight: 500;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid,
+      .showcase-card,
+      .showcase-card.reverse {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero-sub {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cta-row,
+      .trust-strip {
+        justify-content: center;
+      }
+
+      .showcase-card.reverse .showcase-text {
+        order: 1;
+      }
+
+      .showcase-card.reverse .phone-wrap {
+        order: 2;
+      }
+
+      .bullet-list {
+        text-align: left;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+
+      .nav-links a.hide-mobile {
+        display: none;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="brand">[APP-NAME]</div>
-      <nav>
-        <a href="#features">Funktionen</a>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand-link">
+        <img src="logo.png" alt="Larderfox Logo" class="brand-logo" />
+        <span>Larderfox</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#funktionen" class="hide-mobile">Funktionen</a>
+        <a href="#account-loeschen" class="hide-mobile">Account löschen</a>
+        <a href="#datenschutz" class="hide-mobile">Datenschutz</a>
+        <a href="#impressum" class="hide-mobile">Impressum</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Farbschema wechseln">
+          <span id="theme-icon">🌙</span>
+          <span id="theme-label">Dark</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="pill">
+          <span class="pill-dot"></span>
+          <span>Smarter Vorrat für iOS &amp; Android</span>
+        </div>
+        <h1>Dein Vorrat.<br /><span>Vom Fuchs bewacht.</span></h1>
+        <p class="hero-sub">
+          Larderfox behält deine Lebensmittel, Ablaufdaten und Einkäufe im Blick – damit weniger in der Tonne landet und mehr Geld in deiner Tasche bleibt.
+        </p>
+        <div class="cta-row">
+          <a href="#funktionen" class="btn-primary">App entdecken</a>
+          <a href="#impressum" class="btn-secondary">Support &amp; Kontakt</a>
+        </div>
+        <div class="trust-strip">
+          <div class="trust-item"><span class="trust-check">✓</span> Gemeinsamer Haushalt</div>
+          <div class="trust-item"><span class="trust-check">✓</span> Kassenbon- &amp; Barcode-Scan</div>
+          <div class="trust-item"><span class="trust-check">✓</span> DSGVO-konform (EU-Server)</div>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="iphone-frame">
+          <div class="iphone-screen">
+            <img src="overview-light.png" alt="Larderfox Übersicht im Light Mode" class="img-light" />
+            <img src="overview-dark.png" alt="Larderfox Übersicht im Dark Mode" class="img-dark" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES SHOWCASE -->
+  <section id="funktionen" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Alles im Griff – vom Supermarkt bis zum Abendessen</h2>
+        <p>Schluss mit vergessenen Lebensmitteln ganz hinten im Kühlschrank und doppelten Einkäufen.</p>
+      </div>
+
+      <div class="showcase-list">
+
+        <!-- FEATURE 1: VORRAT -->
+        <article class="showcase-card">
+          <div class="showcase-text">
+            <span class="feature-tag">Vorrats-Wächter</span>
+            <h3>Sofort sehen, was als Nächstes weg muss</h3>
+            <p>
+              Sortiere deine Lebensmittel nach Kühlschrank, Vorratsschrank und Gefrierfach. Larderfox markiert kritische Artikel rechtzeitig und erinnert dich vor dem Urlaub an alles, was vorher verbraucht werden sollte.
+            </p>
+            <ul class="bullet-list">
+              <li><span class="bullet-icon">✓</span> Filter nach Lagerort, „Bald ablaufend“ und „Abgelaufen“</li>
+              <li><span class="bullet-icon">✓</span> Sinnescheck-Hinweis bei abgelaufenem MHD</li>
+              <li><span class="bullet-icon">✓</span> Integrierter Urlaubs-Check vor längeren Reisen</li>
+            </ul>
+          </div>
+          <div class="phone-wrap">
+            <div class="iphone-frame compact">
+              <div class="iphone-screen">
+                <img src="vorrat-light.png" alt="Larderfox Vorratsübersicht Light Mode" class="img-light" />
+                <img src="vorrat-dark.png" alt="Larderfox Vorratsübersicht Dark Mode" class="img-dark" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURE 2: SCANNEN -->
+        <article class="showcase-card reverse">
+          <div class="showcase-text">
+            <span class="feature-tag">Blitzschnell erfassen</span>
+            <h3>Barcode, Frischware oder ganzen Kassenbon scannen</h3>
+            <p>
+              Kein mühsames Abtippen nach dem Wocheneinkauf: Scanne einzelne Barcodes, fotografiere loses Obst &amp; Gemüse oder erfasse deinen kompletten Kassenbon in wenigen Sekunden.
+            </p>
+            <ul class="bullet-list">
+              <li><span class="bullet-icon">✓</span> Automatische Produkterkennung per Barcode</li>
+              <li><span class="bullet-icon">✓</span> KI-Erkennung für Frischware ohne Verpackung</li>
+              <li><span class="bullet-icon">✓</span> Kassenbon-Scanner mit automatischer MHD-Schätzung</li>
+            </ul>
+          </div>
+          <div class="phone-wrap">
+            <div class="iphone-frame compact">
+              <div class="iphone-screen">
+                <img src="scannen-light.png" alt="Larderfox Scanner Light Mode" class="img-light" />
+                <img src="scannen-dark.png" alt="Larderfox Scanner Dark Mode" class="img-dark" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURE 3: REZEPTE -->
+        <article class="showcase-card">
+          <div class="showcase-text">
+            <span class="feature-tag">Reste-Retter</span>
+            <h3>„Was koche ich heute?“ – direkt aus deinem Vorrat</h3>
+            <p>
+              Larderfox wählt automatisch deine Zutaten aus, die bald ablaufen, und schlägt dir passende Rezepte vor – inklusive Reste-Roulette für schnelle Alltagsideen.
+            </p>
+            <ul class="bullet-list">
+              <li><span class="bullet-icon">✓</span> Priorisiert bald ablaufende Lebensmittel</li>
+              <li><span class="bullet-icon">✓</span> Reste-Roulette mit 5 schnellen Rezeptideen</li>
+              <li><span class="bullet-icon">✓</span> Lieblingsrezepte direkt in der App speichern</li>
+            </ul>
+          </div>
+          <div class="phone-wrap">
+            <div class="iphone-frame compact">
+              <div class="iphone-screen">
+                <img src="rezepte-light.png" alt="Larderfox Rezepte Light Mode" class="img-light" />
+                <img src="rezepte-dark.png" alt="Larderfox Rezepte Dark Mode" class="img-dark" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- FEATURE 4: EINKAUFSLISTE -->
+        <article class="showcase-card reverse">
+          <div class="showcase-text">
+            <span class="feature-tag">Gemeinsamer Haushalt</span>
+            <h3>Geteilte Einkaufsliste mit Supermarkt-Check</h3>
+            <p>
+              Teile Vorrat und Einkaufsliste in Echtzeit mit deinem Haushalt. Der Supermarkt-Check zeigt dir beim Einkaufen sofort an, welche Vorräte zu Hause Aufmerksamkeit brauchen – so kaufst du nichts doppelt.
+            </p>
+            <ul class="bullet-list">
+              <li><span class="bullet-icon">✓</span> Echtzeit-Sync für Paare, Familien &amp; WGs</li>
+              <li><span class="bullet-icon">✓</span> Integrierter Supermarkt-Check gegen Doppelkäufe</li>
+              <li><span class="bullet-icon">✓</span> Transparentes „Geld gespart“-Konto für jeden geretteten Einkauf</li>
+            </ul>
+          </div>
+          <div class="phone-wrap">
+            <div class="iphone-frame compact">
+              <div class="iphone-screen">
+                <img src="einkauf-light.png" alt="Larderfox Einkaufsliste Light Mode" class="img-light" />
+                <img src="einkauf-dark.png" alt="Larderfox Einkaufsliste Dark Mode" class="img-dark" />
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- LEGAL & STORE COMPLIANCE -->
+  <section class="legal-section">
+    <div class="container legal-stack">
+
+      <!-- ACCOUNT LÖSCHEN -->
+      <div id="account-loeschen" class="legal-card">
+        <h2>Account &amp; Daten löschen</h2>
+        <p>
+          Du kannst dein <strong>Larderfox</strong>-Konto sowie alle zugehörigen personenbezogenen Daten jederzeit selbstständig und unwiderruflich löschen.
+        </p>
+        <ol>
+          <li>Öffne die <strong>Larderfox</strong> App auf deinem Smartphone.</li>
+          <li>Tippe unten rechts auf <strong>Mehr</strong> und öffne die <strong>Einstellungen / Profil</strong>.</li>
+          <li>Wähle ganz unten <strong>„Account &amp; Daten unwiderruflich löschen“</strong> und bestätige den Vorgang.</li>
+        </ol>
+        <div class="callout">
+          <p>
+            <strong>Alternativ per E-Mail:</strong> Falls du keinen Zugriff mehr auf die App hast, sende uns eine kurze Nachricht von deiner registrierten E-Mail-Adresse an
+            <a class="inline" href="mailto:[support@larderfox.com]">[support@larderfox.com]</a>. Wir löschen deinen Account und alle gespeicherten Daten innerhalb von 7 Tagen.
+          </p>
+        </div>
+        <p style="margin-bottom: 0;">
+          <strong>Umfang der Löschung:</strong> Deine E-Mail-Adresse, Profildaten, persönliche Vorrats- und Einkaufslisten, Scan-Verläufe sowie gespeicherte Statistiken werden vollständig aus unserer Datenbank entfernt. Gesetzliche Aufbewahrungspflichten für Zahlungsbelege über Apple oder Google bleiben unberührt.
+        </p>
+      </div>
+
+      <!-- DATENSCHUTZ -->
+      <div id="datenschutz" class="legal-card">
+        <h2>Datenschutzerklärung</h2>
+
+        <h3>1. Verantwortlicher</h3>
+        <p>
+          Verantwortlich für die Datenverarbeitung im Rahmen dieser Website und der mobilen App <strong>Larderfox</strong> ist:<br />
+          Dennis Klein<br />
+          Heinrich-Lilienfein-Weg 2, 76229 Karlsruhe, Deutschland<br />
+          E-Mail: <a class="inline" href="mailto:[support@larderfox.com]">[support@larderfox.com]</a>
+        </p>
+
+        <h3>2. Bereitstellung der Website</h3>
+        <p>
+          Beim Aufruf dieser Informationsseite werden durch den Hosting-Anbieter (GitHub Pages) technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt des Abrufs, Browsertyp) verarbeitet, um die Website sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Es werden keine Tracking- oder Werbe-Cookies eingesetzt.
+        </p>
+
+        <h3>3. Datenverarbeitung in der App Larderfox</h3>
+        <ul>
+          <li><strong>Nutzerkonto &amp; Haushalts-Synchronisation (Supabase):</strong> Zur Registrierung, Anmeldung und Synchronisation deines Haushalts verarbeiten wir deine E-Mail-Adresse sowie deine eingegebenen Vorrats-, Einkaufs-, Rezept- und Statistikdaten (Art. 6 Abs. 1 lit. b DSGVO). Das Hosting der Datenbank erfolgt DSGVO-konform in der EU (Frankfurt am Main, Deutschland).</li>
+          <li><strong>Kamera, Barcode-, Frischwaren- &amp; Kassenbon-Scan:</strong> Wenn du die Kamera zum Scannen von Barcodes, Lebensmitteln oder Kassenbons nutzt, werden Bilddaten ausschließlich zur Erkennung der enthaltenen Produkte und Haltbarkeitsdaten verarbeitet und nicht zu Werbezwecken gespeichert (Art. 6 Abs. 1 lit. b DSGVO).</li>
+          <li><strong>In-App-Käufe &amp; Abonnements (RevenueCat, Apple App Store, Google Play):</strong> Für die Verwaltung freiwilliger Pro-Abonnements nutzen wir RevenueCat (RevenueCat Inc., USA) in Verbindung mit Apple bzw. Google. Dabei werden anonyme App-User-IDs und Kaufbestätigungen verarbeitet, um den Abo-Status für deinen Haushalt freizuschalten (Art. 6 Abs. 1 lit. b DSGVO).</li>
+          <li><strong>Push-Benachrichtigungen:</strong> Sofern du zugestimmt hast, versenden wir Erinnerungen zu ablaufenden Lebensmitteln oder Haushalts-Updates über die Push-Dienste von Expo, Apple (APNs) und Google (FCM) (Art. 6 Abs. 1 lit. a / lit. b DSGVO). Du kannst Mitteilungen jederzeit in den Geräteeinstellungen deaktivieren.</li>
+        </ul>
+
+        <h3>4. Speicherdauer &amp; Deine Rechte</h3>
+        <p style="margin-bottom: 0;">
+          Wir speichern personenbezogene Daten nur so lange, wie dein Nutzerkonto besteht oder dies zur Erfüllung gesetzlicher Pflichten erforderlich ist. Du hast jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde.
+        </p>
+      </div>
+
+      <!-- IMPRESSUM -->
+      <div id="impressum" class="legal-card">
+        <h2>Impressum</h2>
+        <p><strong>Angaben gemäß § 5 DDG:</strong></p>
+        <p>
+          Dennis Klein<br />
+          Heinrich-Lilienfein-Weg 2<br />
+          76229 Karlsruhe<br />
+          Deutschland
+        </p>
+        <p>
+          <strong>Kontakt:</strong><br />
+          E-Mail: <a class="inline" href="mailto:[support@larderfox.com]">[support@larderfox.com]</a>
+        </p>
+        <p style="margin-bottom: 0;">
+          <strong>Verbraucherstreitbeilegung:</strong><br />
+          Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 Larderfox &middot; Dein Vorrat. Vom Fuchs bewacht.</div>
+      <div class="footer-links">
+        <a href="#funktionen">Funktionen</a>
         <a href="#account-loeschen">Account löschen</a>
         <a href="#datenschutz">Datenschutz</a>
         <a href="#impressum">Impressum</a>
-      </nav>
-    </header>
-
-    <!-- HERO -->
-    <section class="hero">
-      <span class="badge">Für iOS &amp; Android</span>
-      <h1>Weniger Lebensmittel wegwerfen. Mehr Geld sparen.</h1>
-      <p>
-        [APP-NAME] hilft dir und deinem Haushalt dabei, Vorräte im Blick zu behalten, Einkäufe per Kassenbon-Scan in Sekunden zu erfassen und Reste mit passenden Rezeptideen zu verwerten.
-      </p>
-      <div class="btn-row">
-        <a href="[APP-STORE-LINK-ODER-#]" class="btn">App Store (iOS)</a>
-        <a href="[PLAY-STORE-LINK-ODER-#]" class="btn-secondary">Google Play (Android)</a>
       </div>
-    </section>
+    </div>
+  </footer>
 
-    <!-- FUNKTIONEN -->
-    <section id="features" class="card">
-      <h2>Das kann [APP-NAME]</h2>
-      <ul>
-        <li><strong>Kassenbon-Turbo &amp; Barcode-Scan:</strong> Einkäufe abfotografieren oder scannen und automatisch mit geschätztem Mindesthaltbarkeitsdatum anlegen.</li>
-        <li><strong>Gemeinsamer Haushalt &amp; Anti-Doppelkauf:</strong> Vorrat und Einkaufsliste in Echtzeit teilen und im Supermarkt sofort sehen, was schon zu Hause liegt.</li>
-        <li><strong>MHD-Erinnerungen &amp; Urlaubs-Radar:</strong> Rechtzeitige Hinweise auf kritische Lebensmittel – inklusive Check vor längeren Reisen.</li>
-        <li><strong>Reste-Roulette &amp; Geld-gespart-Konto:</strong> Schnelle Rezeptvorschläge aus vorhandenen Zutaten und transparente Übersicht über gerettetes Geld.</li>
-      </ul>
-    </section>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById('theme-toggle');
+      const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
 
-    <!-- ACCOUNT LÖSCHEN (Pflicht-URL für Google Play & App Store) -->
-    <section id="account-loeschen" class="card">
-      <h2>Account &amp; Daten löschen</h2>
-      <p>
-        Du kannst dein [APP-NAME]-Konto sowie alle zugehörigen personenbezogenen Daten jederzeit selbstständig und unwiderruflich löschen.
-      </p>
-      <ol>
-        <li>Öffne die <strong>[APP-NAME]</strong> App auf deinem Smartphone.</li>
-        <li>Gehe unten rechts auf <strong>Profil / Einstellungen</strong>.</li>
-        <li>Wähle ganz unten den Punkt <strong>„Account &amp; Daten unwiderruflich löschen“</strong> und bestätige den Vorgang.</li>
-      </ol>
-      <div class="highlight-box">
-        <p style="margin-bottom: 0;">
-          <strong>Alternativ per E-Mail:</strong> Falls du keinen Zugriff mehr auf die App hast, sende uns einfach eine kurze E-Mail von deiner registrierten Adresse an
-          <a class="inline" href="mailto:[support@deinedomain.de]">[support@deinedomain.de]</a>. Wir löschen deinen Account und sämtliche gespeicherten Daten innerhalb von 7 Tagen.
-        </p>
-      </div>
-      <p style="margin-bottom: 0;">
-        <strong>Was wird gelöscht?</strong> Deine E-Mail-Adresse, Profildaten, persönliche Vorrats- und Einkaufslisten, Scan-Verläufe sowie gespeicherte Statistiken werden vollständig aus unserer Datenbank entfernt. Gesetzliche Aufbewahrungspflichten für Zahlungsbelege über Apple/Google bleiben unberührt.
-      </p>
-    </section>
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      let currentTheme = prefersDark ? 'dark' : 'light';
 
-    <!-- DATENSCHUTZERKLÄRUNG -->
-    <section id="datenschutz" class="card">
-      <h2>Datenschutzerklärung</h2>
+      function applyTheme(theme) {
+        root.setAttribute('data-theme', theme);
+        if (theme === 'dark') {
+          icon.textContent = '☀️';
+          label.textContent = 'Light';
+        } else {
+          icon.textContent = '🌙';
+          label.textContent = 'Dark';
+        }
+      }
 
-      <h3>1. Verantwortlicher</h3>
-      <p>
-        Verantwortlich für die Datenverarbeitung im Rahmen dieser Website und der mobilen App <strong>[APP-NAME]</strong> ist:<br />
-        [Vorname Nachname]<br />
-        [Straße Hausnummer], [PLZ Ort], Deutschland<br />
-        E-Mail: <a class="inline" href="mailto:[support@deinedomain.de]">[support@deinedomain.de]</a>
-      </p>
+      applyTheme(currentTheme);
 
-      <h3>2. Bereitstellung der Website</h3>
-      <p>
-        Beim Aufruf dieser Informationsseite werden durch den Hosting-Anbieter (GitHub Pages) technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt des Abrufs, Browsertyp) verarbeitet, um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Es werden keine Tracking-Cookies eingesetzt.
-      </p>
-
-      <h3>3. Datenverarbeitung in der App [APP-NAME]</h3>
-      <ul>
-        <li><strong>Nutzerkonto &amp; Haushalts-Synchronisation (Supabase):</strong> Zur Registrierung, Anmeldung und Synchronisation deines Haushalts verarbeiten wir deine E-Mail-Adresse sowie deine eingegebenen Vorrats-, Einkaufs- und Statistikdaten (Art. 6 Abs. 1 lit. b DSGVO). Das Hosting der Datenbank erfolgt DSGVO-konform in der EU (Frankfurt am Main, Deutschland).</li>
-        <li><strong>Kamera, Barcode- &amp; Kassenbon-Erkennung:</strong> Wenn du die Kamera zum Scannen von Barcodes, Kassenbons oder Lebensmitteln nutzt, werden Bilddaten ausschließlich zur Erkennung der enthaltenen Produkte und Haltbarkeitsdaten verarbeitet und nicht dauerhaft zu Werbezwecken gespeichert (Art. 6 Abs. 1 lit. b DSGVO).</li>
-        <li><strong>In-App-Käufe &amp; Abonnements (RevenueCat, Apple App Store, Google Play):</strong> Für die Verwaltung freiwilliger Pro-Abonnements nutzen wir den Dienst RevenueCat (RevenueCat Inc., USA) in Verbindung mit Apple bzw. Google. Dabei werden anonyme App-User-IDs und Kaufbestätigungen verarbeitet, um den Abo-Status für deinen Haushalt freizuschalten (Art. 6 Abs. 1 lit. b DSGVO).</li>
-        <li><strong>Push-Benachrichtigungen:</strong> Sofern du dem Empfang zugestimmt hast, versenden wir Erinnerungen zu ablaufenden Lebensmitteln oder Haushalts-Updates über die Push-Dienste von Expo, Apple (APNs) und Google (FCM) (Art. 6 Abs. 1 lit. a / lit. b DSGVO). Du kannst Push-Mitteilungen jederzeit in den Geräteeinstellungen deaktivieren.</li>
-      </ul>
-
-      <h3>4. Speicherdauer &amp; Deine Rechte</h3>
-      <p style="margin-bottom: 0;">
-        Wir speichern personenbezogene Daten nur so lange, wie dein Nutzerkonto besteht oder dies zur Erfüllung gesetzlicher Pflichten erforderlich ist. Du hast jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde.
-      </p>
-    </section>
-
-    <!-- IMPRESSUM -->
-    <section id="impressum" class="card">
-      <h2>Impressum</h2>
-      <p><strong>Angaben gemäß § 5 DDG:</strong></p>
-      <p>
-        [Vorname Nachname]<br />
-        [Optional: Geschäftsbezeichnung, z. B. App-Entwicklung Vorname Nachname]<br />
-        [Straße und Hausnummer]<br />
-        [PLZ Ort]<br />
-        Deutschland
-      </p>
-      <p>
-        <strong>Kontakt:</strong><br />
-        E-Mail: <a class="inline" href="mailto:[support@deinedomain.de]">[support@deinedomain.de]</a>
-      </p>
-      <p style="margin-bottom: 0;">
-        <strong>Verbraucherstreitbeilegung:</strong><br />
-        Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
-      </p>
-    </section>
-
-    <footer>
-      &copy; 2026 [APP-NAME] &middot; Alle Rechte vorbehalten
-    </footer>
-  </div>
+      btn.addEventListener('click', function () {
+        currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        applyTheme(currentTheme);
+      });
+    })();
+  </script>
 </body>
 </html>
