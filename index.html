@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[APP-NAME] – Weniger Lebensmittel wegwerfen, mehr sparen</title>
+  <meta name="description" content="[APP-NAME] hilft Haushalten, Vorräte im Blick zu behalten, Kassenbons zu scannen und Lebensmittel vor dem Ablauf zu retten." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F8F9FA;
+      --card: #FFFFFF;
+      --border: #ECEEF2;
+      --text: #111827;
+      --text-secondary: #6B7280;
+      --primary: #16A34A;
+      --primary-text: #FFFFFF;
+      --badge-bg: #DCFCE7;
+      --badge-text: #15803D;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0B0F14;
+        --card: #141A21;
+        --border: #222B35;
+        --text: #F3F4F6;
+        --text-secondary: #9CA3AF;
+        --primary: #22C55E;
+        --primary-text: #052E16;
+        --badge-bg: rgba(34, 197, 94, 0.15);
+        --badge-text: #4ADE80;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 64px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+    }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 24px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+      margin-bottom: 12px;
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+
+    h3 {
+      font-size: 1.02rem;
+      margin: 18px 0 6px;
+    }
+
+    p {
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    ul, ol {
+      color: var(--text-secondary);
+      padding-left: 20px;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: var(--primary-text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+    }
+
+    .highlight-box {
+      border-left: 3px solid var(--primary);
+      padding-left: 14px;
+      margin: 14px 0;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      margin-top: 36px;
+    }
+
+    a.inline {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">[APP-NAME]</div>
+      <nav>
+        <a href="#features">Funktionen</a>
+        <a href="#account-loeschen">Account löschen</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="#impressum">Impressum</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <span class="badge">Für iOS &amp; Android</span>
+      <h1>Weniger Lebensmittel wegwerfen. Mehr Geld sparen.</h1>
+      <p>
+        [APP-NAME] hilft dir und deinem Haushalt dabei, Vorräte im Blick zu behalten, Einkäufe per Kassenbon-Scan in Sekunden zu erfassen und Reste mit passenden Rezeptideen zu verwerten.
+      </p>
+      <div class="btn-row">
+        <a href="[APP-STORE-LINK-ODER-#]" class="btn">App Store (iOS)</a>
+        <a href="[PLAY-STORE-LINK-ODER-#]" class="btn-secondary">Google Play (Android)</a>
+      </div>
+    </section>
+
+    <!-- FUNKTIONEN -->
+    <section id="features" class="card">
+      <h2>Das kann [APP-NAME]</h2>
+      <ul>
+        <li><strong>Kassenbon-Turbo &amp; Barcode-Scan:</strong> Einkäufe abfotografieren oder scannen und automatisch mit geschätztem Mindesthaltbarkeitsdatum anlegen.</li>
+        <li><strong>Gemeinsamer Haushalt &amp; Anti-Doppelkauf:</strong> Vorrat und Einkaufsliste in Echtzeit teilen und im Supermarkt sofort sehen, was schon zu Hause liegt.</li>
+        <li><strong>MHD-Erinnerungen &amp; Urlaubs-Radar:</strong> Rechtzeitige Hinweise auf kritische Lebensmittel – inklusive Check vor längeren Reisen.</li>
+        <li><strong>Reste-Roulette &amp; Geld-gespart-Konto:</strong> Schnelle Rezeptvorschläge aus vorhandenen Zutaten und transparente Übersicht über gerettetes Geld.</li>
+      </ul>
+    </section>
+
+    <!-- ACCOUNT LÖSCHEN (Pflicht-URL für Google Play & App Store) -->
+    <section id="account-loeschen" class="card">
+      <h2>Account &amp; Daten löschen</h2>
+      <p>
+        Du kannst dein [APP-NAME]-Konto sowie alle zugehörigen personenbezogenen Daten jederzeit selbstständig und unwiderruflich löschen.
+      </p>
+      <ol>
+        <li>Öffne die <strong>[APP-NAME]</strong> App auf deinem Smartphone.</li>
+        <li>Gehe unten rechts auf <strong>Profil / Einstellungen</strong>.</li>
+        <li>Wähle ganz unten den Punkt <strong>„Account &amp; Daten unwiderruflich löschen“</strong> und bestätige den Vorgang.</li>
+      </ol>
+      <div class="highlight-box">
+        <p style="margin-bottom: 0;">
+          <strong>Alternativ per E-Mail:</strong> Falls du keinen Zugriff mehr auf die App hast, sende uns einfach eine kurze E-Mail von deiner registrierten Adresse an
+          <a class="inline" href="mailto:[support@deinedomain.de]">[support@deinedomain.de]</a>. Wir löschen deinen Account und sämtliche gespeicherten Daten innerhalb von 7 Tagen.
+        </p>
+      </div>
+      <p style="margin-bottom: 0;">
+        <strong>Was wird gelöscht?</strong> Deine E-Mail-Adresse, Profildaten, persönliche Vorrats- und Einkaufslisten, Scan-Verläufe sowie gespeicherte Statistiken werden vollständig aus unserer Datenbank entfernt. Gesetzliche Aufbewahrungspflichten für Zahlungsbelege über Apple/Google bleiben unberührt.
+      </p>
+    </section>
+
+    <!-- DATENSCHUTZERKLÄRUNG -->
+    <section id="datenschutz" class="card">
+      <h2>Datenschutzerklärung</h2>
+
+      <h3>1. Verantwortlicher</h3>
+      <p>
+        Verantwortlich für die Datenverarbeitung im Rahmen dieser Website und der mobilen App <strong>[APP-NAME]</strong> ist:<br />
+        [Vorname Nachname]<br />
+        [Straße Hausnummer], [PLZ Ort], Deutschland<br />
+        E-Mail: <a class="inline" href="mailto:[support@deinedomain.de]">[support@deinedomain.de]</a>
+      </p>
+
+      <h3>2. Bereitstellung der Website</h3>
+      <p>
+        Beim Aufruf dieser Informationsseite werden durch den Hosting-Anbieter (GitHub Pages) technisch notwendige Verbindungsdaten (z. B. IP-Adresse, Zeitpunkt des Abrufs, Browsertyp) verarbeitet, um die Seite sicher auszuliefern (Art. 6 Abs. 1 lit. f DSGVO). Es werden keine Tracking-Cookies eingesetzt.
+      </p>
+
+      <h3>3. Datenverarbeitung in der App [APP-NAME]</h3>
+      <ul>
+        <li><strong>Nutzerkonto &amp; Haushalts-Synchronisation (Supabase):</strong> Zur Registrierung, Anmeldung und Synchronisation deines Haushalts verarbeiten wir deine E-Mail-Adresse sowie deine eingegebenen Vorrats-, Einkaufs- und Statistikdaten (Art. 6 Abs. 1 lit. b DSGVO). Das Hosting der Datenbank erfolgt DSGVO-konform in der EU (Frankfurt am Main, Deutschland).</li>
+        <li><strong>Kamera, Barcode- &amp; Kassenbon-Erkennung:</strong> Wenn du die Kamera zum Scannen von Barcodes, Kassenbons oder Lebensmitteln nutzt, werden Bilddaten ausschließlich zur Erkennung der enthaltenen Produkte und Haltbarkeitsdaten verarbeitet und nicht dauerhaft zu Werbezwecken gespeichert (Art. 6 Abs. 1 lit. b DSGVO).</li>
+        <li><strong>In-App-Käufe &amp; Abonnements (RevenueCat, Apple App Store, Google Play):</strong> Für die Verwaltung freiwilliger Pro-Abonnements nutzen wir den Dienst RevenueCat (RevenueCat Inc., USA) in Verbindung mit Apple bzw. Google. Dabei werden anonyme App-User-IDs und Kaufbestätigungen verarbeitet, um den Abo-Status für deinen Haushalt freizuschalten (Art. 6 Abs. 1 lit. b DSGVO).</li>
+        <li><strong>Push-Benachrichtigungen:</strong> Sofern du dem Empfang zugestimmt hast, versenden wir Erinnerungen zu ablaufenden Lebensmitteln oder Haushalts-Updates über die Push-Dienste von Expo, Apple (APNs) und Google (FCM) (Art. 6 Abs. 1 lit. a / lit. b DSGVO). Du kannst Push-Mitteilungen jederzeit in den Geräteeinstellungen deaktivieren.</li>
+      </ul>
+
+      <h3>4. Speicherdauer &amp; Deine Rechte</h3>
+      <p style="margin-bottom: 0;">
+        Wir speichern personenbezogene Daten nur so lange, wie dein Nutzerkonto besteht oder dies zur Erfüllung gesetzlicher Pflichten erforderlich ist. Du hast jederzeit das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde.
+      </p>
+    </section>
+
+    <!-- IMPRESSUM -->
+    <section id="impressum" class="card">
+      <h2>Impressum</h2>
+      <p><strong>Angaben gemäß § 5 DDG:</strong></p>
+      <p>
+        [Vorname Nachname]<br />
+        [Optional: Geschäftsbezeichnung, z. B. App-Entwicklung Vorname Nachname]<br />
+        [Straße und Hausnummer]<br />
+        [PLZ Ort]<br />
+        Deutschland
+      </p>
+      <p>
+        <strong>Kontakt:</strong><br />
+        E-Mail: <a class="inline" href="mailto:[support@deinedomain.de]">[support@deinedomain.de]</a>
+      </p>
+      <p style="margin-bottom: 0;">
+        <strong>Verbraucherstreitbeilegung:</strong><br />
+        Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+      </p>
+    </section>
+
+    <footer>
+      &copy; 2026 [APP-NAME] &middot; Alle Rechte vorbehalten
+    </footer>
+  </div>
+</body>
+</html>
